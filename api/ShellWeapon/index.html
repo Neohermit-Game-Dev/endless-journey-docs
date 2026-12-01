@@ -29,6 +29,12 @@ edges, and `HeatGlow` recolours the model&#x27;s glow parts. With `packets.Impac
 each barrel joint also turns about its own Z while the turret fires (a shot
 within the last 3 x `BurstPause`) and spins down after. Cosmetic only.
 
+**Baked clips** (AutoCannon: `Config.Clips` is set): each client adds its own
+`AnimationController` + `Animator` to the turret (never saved in the template),
+loops `Idle`, plays `Fire[key]` per shot from that barrel and `Reload` on the
+`Reloading` edge (sped to fit the `ReloadTime` attribute). The code recoil fold
+is off. The local gunner loops `Operator` on its own character while mounted.
+
 **Spread:** the gunner&#x27;s predicted shells roll inside `SpreadBase` + bloom with
 the same `CrosshairMath` rules as the server, and the mount publishes that cone
 as the crosshair source (cleared on dismount) for the TurretGui crosshair. The
@@ -58,12 +64,18 @@ edges, and `HeatGlow` recolours the model&#x27;s glow parts. With `packets.Impac
 each barrel joint also turns about its own Z while the turret fires (a shot
 within the last 3 x `BurstPause`) and spins down after. Cosmetic only.
 
+**Baked clips** (AutoCannon: `Config.Clips` is set): each client adds its own
+`AnimationController` + `Animator` to the turret (never saved in the template),
+loops `Idle`, plays `Fire[key]` per shot from that barrel and `Reload` on the
+`Reloading` edge (sped to fit the `ReloadTime` attribute). The code recoil fold
+is off. The local gunner loops `Operator` on its own character while mounted.
+
 **Spread:** the gunner&#x27;s predicted shells roll inside `SpreadBase` + bloom with
 the same `CrosshairMath` rules as the server, and the mount publishes that cone
 as the crosshair source (cleared on dismount) for the TurretGui crosshair. The
 predicted tracer&#x27;s random draw differs from the server shell&#x27;s; the server wins."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/ShellWeapon"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/ShellWeapon" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/ShellWeapon" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.d9cd3885.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.b9169ba9.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.faaf1c8c.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.0bd61f8c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -100,17 +112,24 @@ predicted tracer&#x27;s random draw differs from the server shell&#x27;s; the se
   within the last 3 x <code>BurstPause</code>) and spins down after. Cosmetic only.
 </p>
 <p>
+  <strong>Baked clips</strong> (AutoCannon: <code>Config.Clips</code> is set): each client adds its own
+  <code>AnimationController</code> + <code>Animator</code> to the turret (never saved in the template),
+  loops <code>Idle</code>, plays <code>Fire[key]</code> per shot from that barrel and <code>Reload</code> on the
+  <code>Reloading</code> edge (sped to fit the <code>ReloadTime</code> attribute). The code recoil fold
+  is off. The local gunner loops <code>Operator</code> on its own character while mounted.
+</p>
+<p>
   <strong>Spread:</strong> the gunner's predicted shells roll inside <code>SpreadBase</code> + bloom with
   the same <code>CrosshairMath</code> rules as the server, and the mount publishes that cone
   as the crosshair source (cleared on dismount) for the TurretGui crosshair. The
   predicted tracer's random draw differs from the server shell's; the server wins.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="types">Types<a href="#types" class="hash-link" aria-label="Direct link to Types" title="Direct link to Types" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ShellPackets"><code style="text-decoration:none">ShellPackets</code><a href="#ShellPackets" class="hash-link" aria-label="Direct link to ShellPackets" title="Direct link to ShellPackets" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau#L74"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">type</code> <code>ShellPackets<!-- --> = </code> <code class="purple_ieR2">{</code><div class="inset_uKQm"><code>Mount<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Trigger<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Aim<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Reload<!-- -->: </code><code class="blue_P4bS">any?</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Fired<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Impact<!-- -->: </code><code class="blue_P4bS">any?</code></div><code class="purple_ieR2">}</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="types">Types<a href="#types" class="hash-link" aria-label="Direct link to Types" title="Direct link to Types" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ShellPackets"><code style="text-decoration:none">ShellPackets</code><a href="#ShellPackets" class="hash-link" aria-label="Direct link to ShellPackets" title="Direct link to ShellPackets" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau#L80"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code class="purple_ieR2">type</code> <code>ShellPackets<!-- --> = </code> <code class="purple_ieR2">{</code><div class="inset_uKQm"><code>Mount<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Trigger<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Aim<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Reload<!-- -->: </code><code class="blue_P4bS">any?</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Fired<!-- -->: </code><code class="blue_P4bS">any</code><code class="purple_ieR2">,</code></div><div class="inset_uKQm"><code>Impact<!-- -->: </code><code class="blue_P4bS">any?</code></div><code class="purple_ieR2">}</code></div><div>
 <p>
   The weapon's own packets (same shapes as the BurstCannon ones). Heat mode has
   no <code>Reload</code>; no-splash shots send <code>Impact</code> (hit position).
 </p>
-</div><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="start"><code style="text-decoration:none">start</code><a href="#start" class="hash-link" aria-label="Direct link to start" title="Direct link to start" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau#L100"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>ShellWeapon<!-- -->.</code><code class="green_DgR4">start</code><code>(</code><div class="inset_uKQm"><div><code>Config<!-- -->: </code><code class="blue_P4bS">any</code><code>,</code></div><div><code>packets<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/endless-journey-docs/api/ShellWeapon#ShellPackets">ShellPackets</a></code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
+</div><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="start"><code style="text-decoration:none">start</code><a href="#start" class="hash-link" aria-label="Direct link to start" title="Direct link to start" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau#L114"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>ShellWeapon<!-- -->.</code><code class="green_DgR4">start</code><code>(</code><div class="inset_uKQm"><div><code>Config<!-- -->: </code><code class="blue_P4bS">any</code><code>,</code></div><div><code>packets<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="/endless-journey-docs/api/ShellWeapon#ShellPackets">ShellPackets</a></code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Runs one shell-turret weapon's client: <code>Config</code> is its config module
   (BurstCannonConfig field set), <code>packets</code> its own packets.
@@ -135,7 +154,7 @@ predicted tracer&#x27;s random draw differs from the server shell&#x27;s; the se
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 100,
+                &quot;line&quot;: 114,
                 &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau&quot;
             }
         }
@@ -147,18 +166,18 @@ predicted tracer&#x27;s random draw differs from the server shell&#x27;s; the se
             &quot;desc&quot;: &quot;The weapon&#x27;s own packets (same shapes as the BurstCannon ones). Heat mode has\nno `Reload`; no-splash shots send `Impact` (hit position).&quot;,
             &quot;lua_type&quot;: &quot;{ Mount: any, Trigger: any, Aim: any, Reload: any?, Fired: any, Impact: any? }&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 74,
+                &quot;line&quot;: 80,
                 &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau&quot;
             }
         }
     ],
     &quot;name&quot;: &quot;ShellWeapon&quot;,
-    &quot;desc&quot;: &quot;The client side of the shell-firing train turrets (Cannon, Burst Cannon,\nAutoCannon, Energy Cannon, CIWS).\n`start(Config, packets)` renders every placed turret of one weapon for all\nplayers: one `TurretRig` per turret in `workspace.PlacedObjects` (`Discovery`\nfollows the PlaceableName attribute and drops the rig when the turret is\nremoved or stashed), eased toward the replicated `AimYaw` / `AimPitch`, and\nthe weapon&#x27;s `Fired` shots: barrel fold (a per-turret `Recoil` written after\nthe rig updates), muzzle flash, a pooled neon tracer in `Config.TracerColor`\nand the fire sound. Impact sound comes from `ExplosionAt` (`Config.WeaponName`);\nthe reload sound plays once when `Reloading` turns true. Shots whose shooter\nis the local player while the local player mans that turret are skipped: the\n`Gunner` hooks below predict them. The tracers are client-only Parts. `Gunner`\nalso gets each turret&#x27;s mount prompt and its step runs first in the per-frame\norder. Every `start` call keeps its own state, pool and render step.\n\n**Heat mode** (Energy Cannon: `Config.HeatPerShot` is set): the gunner predicts\nheat with `EnergyCannonMath` instead of ammo (resynced from the `Heat` /\n`Overheated` attributes on mount and on every overheat edge), there is no R\nreload, every client plays the overheat / vent sounds on the `Overheated`\nedges, and `HeatGlow` recolours the model&#x27;s glow parts. With `packets.Impact`\n(no-splash bolts) each hit gets a flash and `Config.HitSound`.\n\n**Barrel spin** (CIWS: `Config.SpinRate` is set, with `SpinUp` / `SpinDown`):\neach barrel joint also turns about its own Z while the turret fires (a shot\nwithin the last 3 x `BurstPause`) and spins down after. Cosmetic only.\n\n**Spread:** the gunner&#x27;s predicted shells roll inside `SpreadBase` + bloom with\nthe same `CrosshairMath` rules as the server, and the mount publishes that cone\nas the crosshair source (cleared on dismount) for the TurretGui crosshair. The\npredicted tracer&#x27;s random draw differs from the server shell&#x27;s; the server wins.&quot;,
+    &quot;desc&quot;: &quot;The client side of the shell-firing train turrets (Cannon, Burst Cannon,\nAutoCannon, Energy Cannon, CIWS).\n`start(Config, packets)` renders every placed turret of one weapon for all\nplayers: one `TurretRig` per turret in `workspace.PlacedObjects` (`Discovery`\nfollows the PlaceableName attribute and drops the rig when the turret is\nremoved or stashed), eased toward the replicated `AimYaw` / `AimPitch`, and\nthe weapon&#x27;s `Fired` shots: barrel fold (a per-turret `Recoil` written after\nthe rig updates), muzzle flash, a pooled neon tracer in `Config.TracerColor`\nand the fire sound. Impact sound comes from `ExplosionAt` (`Config.WeaponName`);\nthe reload sound plays once when `Reloading` turns true. Shots whose shooter\nis the local player while the local player mans that turret are skipped: the\n`Gunner` hooks below predict them. The tracers are client-only Parts. `Gunner`\nalso gets each turret&#x27;s mount prompt and its step runs first in the per-frame\norder. Every `start` call keeps its own state, pool and render step.\n\n**Heat mode** (Energy Cannon: `Config.HeatPerShot` is set): the gunner predicts\nheat with `EnergyCannonMath` instead of ammo (resynced from the `Heat` /\n`Overheated` attributes on mount and on every overheat edge), there is no R\nreload, every client plays the overheat / vent sounds on the `Overheated`\nedges, and `HeatGlow` recolours the model&#x27;s glow parts. With `packets.Impact`\n(no-splash bolts) each hit gets a flash and `Config.HitSound`.\n\n**Barrel spin** (CIWS: `Config.SpinRate` is set, with `SpinUp` / `SpinDown`):\neach barrel joint also turns about its own Z while the turret fires (a shot\nwithin the last 3 x `BurstPause`) and spins down after. Cosmetic only.\n\n**Baked clips** (AutoCannon: `Config.Clips` is set): each client adds its own\n`AnimationController` + `Animator` to the turret (never saved in the template),\nloops `Idle`, plays `Fire[key]` per shot from that barrel and `Reload` on the\n`Reloading` edge (sped to fit the `ReloadTime` attribute). The code recoil fold\nis off. The local gunner loops `Operator` on its own character while mounted.\n\n**Spread:** the gunner&#x27;s predicted shells roll inside `SpreadBase` + bloom with\nthe same `CrosshairMath` rules as the server, and the mount publishes that cone\nas the crosshair source (cleared on dismount) for the TurretGui crosshair. The\npredicted tracer&#x27;s random draw differs from the server shell&#x27;s; the server wins.&quot;,
     &quot;realm&quot;: [
         &quot;Client&quot;
     ],
     &quot;source&quot;: {
-        &quot;line&quot;: 37,
+        &quot;line&quot;: 43,
         &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/TrainTurret/ShellWeapon.luau&quot;
     }
 }</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#types" class="table-of-contents__link toc-highlight">Types</a><ul><li><a href="#ShellPackets" class="table-of-contents__link toc-highlight">ShellPackets</a></li></ul></li><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#start" class="table-of-contents__link toc-highlight">.start</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
