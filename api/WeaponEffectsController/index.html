@@ -13,7 +13,8 @@
   the muzzle this client shows (the pirate&#x27;s gun pose runs on each client; the
   server&#x27;s origin is its unbent muzzle).
 Each flash also kicks the shooter&#x27;s gun-rig weapon (`WeaponFeel.KickModel`).
-- `ExplosionAt`: explosion burst + scorch decal, for every source.
+- `ExplosionAt`: explosion burst + scorch decal, for every source (a weapon in
+  `CombatVfxConfig.ExplosionByWeapon` gets its own burst template).
 Also renders the Weak Spot glow (`EnemyMarked`)."><meta data-rh="true" property="og:description" content="Receives replicated combat-FX packets and renders them through `CombatVfx`:
 - `WeaponFired`: other players&#x27; shots get muzzle flash (once per shooter per
   frame) + tracer + impact; a ricochet (shooter = a player&#x27;s character) gets
@@ -24,10 +25,11 @@ Also renders the Weak Spot glow (`EnemyMarked`)."><meta data-rh="true" property=
   the muzzle this client shows (the pirate&#x27;s gun pose runs on each client; the
   server&#x27;s origin is its unbent muzzle).
 Each flash also kicks the shooter&#x27;s gun-rig weapon (`WeaponFeel.KickModel`).
-- `ExplosionAt`: explosion burst + scorch decal, for every source.
+- `ExplosionAt`: explosion burst + scorch decal, for every source (a weapon in
+  `CombatVfxConfig.ExplosionByWeapon` gets its own burst template).
 Also renders the Weak Spot glow (`EnemyMarked`)."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WeaponEffectsController"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WeaponEffectsController" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WeaponEffectsController" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.faaf1c8c.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.0bd61f8c.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.04b426cf.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.4f513824.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -50,7 +52,8 @@ Also renders the Weak Spot glow (`EnemyMarked`)."><link data-rh="true" rel="cano
     Each flash also kicks the shooter's gun-rig weapon (<code>WeaponFeel.KickModel</code>).
   </li>
   <li>
-    <code>ExplosionAt</code>: explosion burst + scorch decal, for every source.
+    <code>ExplosionAt</code>: explosion burst + scorch decal, for every source (a weapon in
+    <code>CombatVfxConfig.ExplosionByWeapon</code> gets its own burst template).
     Also renders the Weak Spot glow (<code>EnemyMarked</code>).
   </li>
 </ul>
@@ -59,12 +62,12 @@ Also renders the Weak Spot glow (`EnemyMarked`)."><link data-rh="true" rel="cano
     &quot;properties&quot;: [],
     &quot;types&quot;: [],
     &quot;name&quot;: &quot;WeaponEffectsController&quot;,
-    &quot;desc&quot;: &quot;Receives replicated combat-FX packets and renders them through `CombatVfx`:\n- `WeaponFired`: other players&#x27; shots get muzzle flash (once per shooter per\n  frame) + tracer + impact; a ricochet (shooter = a player&#x27;s character) gets\n  tracer + impact; any other shooter is an enemy and gets only the impact\n  (its flash and streak come from `EnemyFired`). The local player&#x27;s own\n  shots are drawn in GunHandler.\n- `EnemyFired`: enemy muzzle flash + a streak that flies at bullet speed, both from\n  the muzzle this client shows (the pirate&#x27;s gun pose runs on each client; the\n  server&#x27;s origin is its unbent muzzle).\nEach flash also kicks the shooter&#x27;s gun-rig weapon (`WeaponFeel.KickModel`).\n- `ExplosionAt`: explosion burst + scorch decal, for every source.\nAlso renders the Weak Spot glow (`EnemyMarked`).&quot;,
+    &quot;desc&quot;: &quot;Receives replicated combat-FX packets and renders them through `CombatVfx`:\n- `WeaponFired`: other players&#x27; shots get muzzle flash (once per shooter per\n  frame) + tracer + impact; a ricochet (shooter = a player&#x27;s character) gets\n  tracer + impact; any other shooter is an enemy and gets only the impact\n  (its flash and streak come from `EnemyFired`). The local player&#x27;s own\n  shots are drawn in GunHandler.\n- `EnemyFired`: enemy muzzle flash + a streak that flies at bullet speed, both from\n  the muzzle this client shows (the pirate&#x27;s gun pose runs on each client; the\n  server&#x27;s origin is its unbent muzzle).\nEach flash also kicks the shooter&#x27;s gun-rig weapon (`WeaponFeel.KickModel`).\n- `ExplosionAt`: explosion burst + scorch decal, for every source (a weapon in\n  `CombatVfxConfig.ExplosionByWeapon` gets its own burst template).\nAlso renders the Weak Spot glow (`EnemyMarked`).&quot;,
     &quot;realm&quot;: [
         &quot;Client&quot;
     ],
     &quot;source&quot;: {
-        &quot;line&quot;: 19,
+        &quot;line&quot;: 20,
         &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/WeaponEffectsController.client.luau&quot;
     }
 }</pre></details></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
