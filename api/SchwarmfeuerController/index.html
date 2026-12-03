@@ -5,9 +5,11 @@
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">SchwarmfeuerController | Endless Journey</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://neohermit-game-dev.github.io/endless-journey-docs/api/SchwarmfeuerController"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="SchwarmfeuerController | Endless Journey"><meta data-rh="true" name="description" content="Renders every placed Schwarmfeuer for all players and runs the local gunner&#x27;s
 locking. Per turret (`Discovery`): a `TurretRig` eased to the replicated aim,
-the 12 pod doors swung by their `Hinge` joints toward `PodsOpen` over
-`DoorOpenTime` (`Hinge` attribute `OpenAngle`), and the missile tips hidden as
-the `Ammo` attribute falls (tube k shows while k &gt; MagazineSize - Ammo).
+baked clips on a local Animator (`Config.Clips`: Idle sensor sweep; Fire follows
+`PodsOpen`, holding at its `Launch` marker while the pods are open; Reload on
+`Reloading`, its `Load` marker shows the new missiles), and the missiles hidden
+in launch order as the `Ammo` attribute falls (`Config.LaunchOrder`). The gunner
+loops the `Operator` clip on its own character while mounted.
 
 Gunner (`Gunner` hooks): while the trigger is held with loaded pods, every
 enemy that stays inside `LockConeDeg` of the crosshair, in range and in sight
@@ -17,13 +19,16 @@ trigger sends `ReqSchwarmfeuerFire` with the locks; the server decides. Each
 salvo kicks the TurretGui crosshair (`SalvoKick*`, visual only: the mount
 publishes the kick bloom as the crosshair source, cleared on dismount).
 
-Missiles: each `SchwarmfeuerLaunched` flies a copy of that tube&#x27;s missile with
-a smoke trail, stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until
+Missiles: each `SchwarmfeuerLaunched` bursts `Config.LaunchVfx` at the nose tip
+and flies a copy of that tube&#x27;s missile with the `Config.ExhaustVfx` exhaust
+(fallback: a code smoke trail), stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until
 its `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`."><meta data-rh="true" property="og:description" content="Renders every placed Schwarmfeuer for all players and runs the local gunner&#x27;s
 locking. Per turret (`Discovery`): a `TurretRig` eased to the replicated aim,
-the 12 pod doors swung by their `Hinge` joints toward `PodsOpen` over
-`DoorOpenTime` (`Hinge` attribute `OpenAngle`), and the missile tips hidden as
-the `Ammo` attribute falls (tube k shows while k &gt; MagazineSize - Ammo).
+baked clips on a local Animator (`Config.Clips`: Idle sensor sweep; Fire follows
+`PodsOpen`, holding at its `Launch` marker while the pods are open; Reload on
+`Reloading`, its `Load` marker shows the new missiles), and the missiles hidden
+in launch order as the `Ammo` attribute falls (`Config.LaunchOrder`). The gunner
+loops the `Operator` clip on its own character while mounted.
 
 Gunner (`Gunner` hooks): while the trigger is held with loaded pods, every
 enemy that stays inside `LockConeDeg` of the crosshair, in range and in sight
@@ -33,11 +38,12 @@ trigger sends `ReqSchwarmfeuerFire` with the locks; the server decides. Each
 salvo kicks the TurretGui crosshair (`SalvoKick*`, visual only: the mount
 publishes the kick bloom as the crosshair source, cleared on dismount).
 
-Missiles: each `SchwarmfeuerLaunched` flies a copy of that tube&#x27;s missile with
-a smoke trail, stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until
+Missiles: each `SchwarmfeuerLaunched` bursts `Config.LaunchVfx` at the nose tip
+and flies a copy of that tube&#x27;s missile with the `Config.ExhaustVfx` exhaust
+(fallback: a code smoke trail), stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until
 its `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SchwarmfeuerController"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SchwarmfeuerController" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SchwarmfeuerController" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.8eadc5e7.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.573a197b.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.d566d5bc.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.2a39ec48.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -47,9 +53,11 @@ its `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`."><link data
 <p>
   Renders every placed Schwarmfeuer for all players and runs the local gunner's
   locking. Per turret (<code>Discovery</code>): a <code>TurretRig</code> eased to the replicated aim,
-  the 12 pod doors swung by their <code>Hinge</code> joints toward <code>PodsOpen</code> over
-  <code>DoorOpenTime</code> (<code>Hinge</code> attribute <code>OpenAngle</code>), and the missile tips hidden as
-  the <code>Ammo</code> attribute falls (tube k shows while k > MagazineSize - Ammo).
+  baked clips on a local Animator (<code>Config.Clips</code>: Idle sensor sweep; Fire follows
+  <code>PodsOpen</code>, holding at its <code>Launch</code> marker while the pods are open; Reload on
+  <code>Reloading</code>, its <code>Load</code> marker shows the new missiles), and the missiles hidden
+  in launch order as the <code>Ammo</code> attribute falls (<code>Config.LaunchOrder</code>). The gunner
+  loops the <code>Operator</code> clip on its own character while mounted.
 </p>
 <p>
   Gunner (<code>Gunner</code> hooks): while the trigger is held with loaded pods, every
@@ -61,8 +69,9 @@ its `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`."><link data
   publishes the kick bloom as the crosshair source, cleared on dismount).
 </p>
 <p>
-  Missiles: each <code>SchwarmfeuerLaunched</code> flies a copy of that tube's missile with
-  a smoke trail, stepped with the server's <code>SchwarmfeuerMath.stepMissile</code>, until
+  Missiles: each <code>SchwarmfeuerLaunched</code> bursts <code>Config.LaunchVfx</code> at the nose tip
+  and flies a copy of that tube's missile with the <code>Config.ExhaustVfx</code> exhaust
+  (fallback: a code smoke trail), stepped with the server's <code>SchwarmfeuerMath.stepMissile</code>, until
   its <code>ExplosionAt</code>, its target's fuse radius or <code>MaxFlightTime</code>.
 </p>
 </div></header></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
@@ -70,12 +79,12 @@ its `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`."><link data
     &quot;properties&quot;: [],
     &quot;types&quot;: [],
     &quot;name&quot;: &quot;SchwarmfeuerController&quot;,
-    &quot;desc&quot;: &quot;Renders every placed Schwarmfeuer for all players and runs the local gunner&#x27;s\nlocking. Per turret (`Discovery`): a `TurretRig` eased to the replicated aim,\nthe 12 pod doors swung by their `Hinge` joints toward `PodsOpen` over\n`DoorOpenTime` (`Hinge` attribute `OpenAngle`), and the missile tips hidden as\nthe `Ammo` attribute falls (tube k shows while k &gt; MagazineSize - Ammo).\n\nGunner (`Gunner` hooks): while the trigger is held with loaded pods, every\nenemy that stays inside `LockConeDeg` of the crosshair, in range and in sight\nfor `LockTime` gets a lock (max 12, one per enemy) and a spinning amber\ndiamond (`GuiAssets.SchwarmfeuerLock`, only on this client). Releasing the\ntrigger sends `ReqSchwarmfeuerFire` with the locks; the server decides. Each\nsalvo kicks the TurretGui crosshair (`SalvoKick*`, visual only: the mount\npublishes the kick bloom as the crosshair source, cleared on dismount).\n\nMissiles: each `SchwarmfeuerLaunched` flies a copy of that tube&#x27;s missile with\na smoke trail, stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until\nits `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`.&quot;,
+    &quot;desc&quot;: &quot;Renders every placed Schwarmfeuer for all players and runs the local gunner&#x27;s\nlocking. Per turret (`Discovery`): a `TurretRig` eased to the replicated aim,\nbaked clips on a local Animator (`Config.Clips`: Idle sensor sweep; Fire follows\n`PodsOpen`, holding at its `Launch` marker while the pods are open; Reload on\n`Reloading`, its `Load` marker shows the new missiles), and the missiles hidden\nin launch order as the `Ammo` attribute falls (`Config.LaunchOrder`). The gunner\nloops the `Operator` clip on its own character while mounted.\n\nGunner (`Gunner` hooks): while the trigger is held with loaded pods, every\nenemy that stays inside `LockConeDeg` of the crosshair, in range and in sight\nfor `LockTime` gets a lock (max 12, one per enemy) and a spinning amber\ndiamond (`GuiAssets.SchwarmfeuerLock`, only on this client). Releasing the\ntrigger sends `ReqSchwarmfeuerFire` with the locks; the server decides. Each\nsalvo kicks the TurretGui crosshair (`SalvoKick*`, visual only: the mount\npublishes the kick bloom as the crosshair source, cleared on dismount).\n\nMissiles: each `SchwarmfeuerLaunched` bursts `Config.LaunchVfx` at the nose tip\nand flies a copy of that tube&#x27;s missile with the `Config.ExhaustVfx` exhaust\n(fallback: a code smoke trail), stepped with the server&#x27;s `SchwarmfeuerMath.stepMissile`, until\nits `ExplosionAt`, its target&#x27;s fuse radius or `MaxFlightTime`.&quot;,
     &quot;realm&quot;: [
         &quot;Client&quot;
     ],
     &quot;source&quot;: {
-        &quot;line&quot;: 24,
+        &quot;line&quot;: 27,
         &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/SchwarmfeuerController.client.luau&quot;
     }
 }</pre></details></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
