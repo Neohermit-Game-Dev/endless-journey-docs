@@ -5,21 +5,21 @@
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">MusicService | Endless Journey</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="MusicService | Endless Journey"><meta data-rh="true" name="description" content="Server BGM orchestrator: every player hears the same song at the same moment.
 It resolves one music context for the whole server by priority
-Jump &gt; Boss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle
+Jump &gt; Boss &gt; PirateBoss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle
 order, gaps, crossfade lead), and publishes the current track as the
 `workspace.Bgm` attribute: `&quot;&lt;context&gt;|&lt;assetId&gt;|&lt;serverStartTime&gt;&quot;`
 (assetId &quot;&quot; = silence). Clients play that track from
 `GetServerTimeNow() - serverStartTime`, so late joiners land in sync.
-Combat comes from `SetCombat`; the other inputs are polled from their managers."><meta data-rh="true" property="og:description" content="Server BGM orchestrator: every player hears the same song at the same moment.
+Combat comes from live void enemies or `SetCombat`. Ship attacks have a separate playlist."><meta data-rh="true" property="og:description" content="Server BGM orchestrator: every player hears the same song at the same moment.
 It resolves one music context for the whole server by priority
-Jump &gt; Boss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle
+Jump &gt; Boss &gt; PirateBoss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle
 order, gaps, crossfade lead), and publishes the current track as the
 `workspace.Bgm` attribute: `&quot;&lt;context&gt;|&lt;assetId&gt;|&lt;serverStartTime&gt;&quot;`
 (assetId &quot;&quot; = silence). Clients play that track from
 `GetServerTimeNow() - serverStartTime`, so late joiners land in sync.
-Combat comes from `SetCombat`; the other inputs are polled from their managers."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.a6b64459.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.bef87391.js" defer="defer"></script>
+Combat comes from live void enemies or `SetCombat`. Ship attacks have a separate playlist."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/MusicService" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
+<script src="/endless-journey-docs/assets/js/runtime~main.b7f34e03.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.6961b13b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -29,22 +29,22 @@ Combat comes from `SetCombat`; the other inputs are polled from their managers."
 <p>
   Server BGM orchestrator: every player hears the same song at the same moment.
   It resolves one music context for the whole server by priority
-  Jump > Boss > Combat > Pursuit > LowFuel > Normal, runs that playlist (shuffle
+  Jump > Boss > PirateBoss > Combat > Pursuit > LowFuel > Normal, runs that playlist (shuffle
   order, gaps, crossfade lead), and publishes the current track as the
   <code>workspace.Bgm</code> attribute: <code>"&#x3C;context>|&#x3C;assetId>|&#x3C;serverStartTime>"</code>
   (assetId "" = silence). Clients play that track from
   <code>GetServerTimeNow() - serverStartTime</code>, so late joiners land in sync.
-  Combat comes from <code>SetCombat</code>; the other inputs are polled from their managers.
+  Combat comes from live void enemies or <code>SetCombat</code>. Ship attacks have a separate playlist.
 </p>
 </div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetCombat"><code style="text-decoration:none">SetCombat</code><a href="#SetCombat" class="hash-link" aria-label="Direct link to SetCombat" title="Direct link to SetCombat" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/MusicService.luau#L103"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>MusicService<!-- -->.</code><code class="green_DgR4">SetCombat</code><code>(</code><code>on<!-- -->: </code><code class="blue_P4bS">boolean</code><code>) → </code><code>(</code><code>)</code></div><div>
-<p>Turn the server-wide Combat context on or off (e.g. a pirate attack).</p>
+<p>Signal explicit combat. Pirate attacks select PirateBoss while their flag is set.</p>
 </div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Initialize"><code style="text-decoration:none">Initialize</code><a href="#Initialize" class="hash-link" aria-label="Direct link to Initialize" title="Direct link to Initialize" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/MusicService.luau#L111"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>MusicService<!-- -->.</code><code class="green_DgR4">Initialize</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Start the context poll. Call exactly once from the owning server script.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
         {
             &quot;name&quot;: &quot;SetCombat&quot;,
-            &quot;desc&quot;: &quot;Turn the server-wide Combat context on or off (e.g. a pirate attack).&quot;,
+            &quot;desc&quot;: &quot;Signal explicit combat. Pirate attacks select PirateBoss while their flag is set.&quot;,
             &quot;params&quot;: [
                 {
                     &quot;name&quot;: &quot;on&quot;,
@@ -74,7 +74,7 @@ Combat comes from `SetCombat`; the other inputs are polled from their managers."
     &quot;properties&quot;: [],
     &quot;types&quot;: [],
     &quot;name&quot;: &quot;MusicService&quot;,
-    &quot;desc&quot;: &quot;Server BGM orchestrator: every player hears the same song at the same moment.\nIt resolves one music context for the whole server by priority\nJump &gt; Boss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle\norder, gaps, crossfade lead), and publishes the current track as the\n`workspace.Bgm` attribute: `\&quot;&lt;context&gt;|&lt;assetId&gt;|&lt;serverStartTime&gt;\&quot;`\n(assetId \&quot;\&quot; = silence). Clients play that track from\n`GetServerTimeNow() - serverStartTime`, so late joiners land in sync.\nCombat comes from `SetCombat`; the other inputs are polled from their managers.&quot;,
+    &quot;desc&quot;: &quot;Server BGM orchestrator: every player hears the same song at the same moment.\nIt resolves one music context for the whole server by priority\nJump &gt; Boss &gt; PirateBoss &gt; Combat &gt; Pursuit &gt; LowFuel &gt; Normal, runs that playlist (shuffle\norder, gaps, crossfade lead), and publishes the current track as the\n`workspace.Bgm` attribute: `\&quot;&lt;context&gt;|&lt;assetId&gt;|&lt;serverStartTime&gt;\&quot;`\n(assetId \&quot;\&quot; = silence). Clients play that track from\n`GetServerTimeNow() - serverStartTime`, so late joiners land in sync.\nCombat comes from live void enemies or `SetCombat`. Ship attacks have a separate playlist.&quot;,
     &quot;realm&quot;: [
         &quot;Server&quot;
     ],

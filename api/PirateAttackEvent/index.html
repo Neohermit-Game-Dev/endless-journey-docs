@@ -6,18 +6,20 @@
 <title data-rh="true">PirateAttackEvent | Endless Journey</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://neohermit-game-dev.github.io/endless-journey-docs/api/PirateAttackEvent"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="PirateAttackEvent | Endless Journey"><meta data-rh="true" name="description" content="Encounter-channel event: the pirate ship boss (`PirateShipService`). While it
 runs: `workspace.PirateAttackActive` is true (Free Runner reads it), the junk
 lane on the ship&#x27;s side is off (it moves when the ship switches sides), and
-every player hears the Combat music. The ship&#x27;s death turns the lane back on
+every player hears the PirateBoss music unless a Leviathan or jump takes priority.
+The ship&#x27;s death turns the lane back on
 and drops tier 3+ junk on the side where it died; the sink finishes the
 event. Every other end (jump, reset) just cleans up, no reward.
 See docs/systems/pirate-ship.md."><meta data-rh="true" property="og:description" content="Encounter-channel event: the pirate ship boss (`PirateShipService`). While it
 runs: `workspace.PirateAttackActive` is true (Free Runner reads it), the junk
 lane on the ship&#x27;s side is off (it moves when the ship switches sides), and
-every player hears the Combat music. The ship&#x27;s death turns the lane back on
+every player hears the PirateBoss music unless a Leviathan or jump takes priority.
+The ship&#x27;s death turns the lane back on
 and drops tier 3+ junk on the side where it died; the sink finishes the
 event. Every other end (jump, reset) just cleans up, no reward.
 See docs/systems/pirate-ship.md."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/PirateAttackEvent"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/PirateAttackEvent" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/PirateAttackEvent" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.a6b64459.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.bef87391.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.b7f34e03.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.6961b13b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -28,12 +30,13 @@ See docs/systems/pirate-ship.md."><link data-rh="true" rel="canonical" href="htt
   Encounter-channel event: the pirate ship boss (<code>PirateShipService</code>). While it
   runs: <code>workspace.PirateAttackActive</code> is true (Free Runner reads it), the junk
   lane on the ship's side is off (it moves when the ship switches sides), and
-  every player hears the Combat music. The ship's death turns the lane back on
+  every player hears the PirateBoss music unless a Leviathan or jump takes priority.
+  The ship's death turns the lane back on
   and drops tier 3+ junk on the side where it died; the sink finishes the
   event. Every other end (jump, reset) just cleans up, no reward.
   See docs/systems/pirate-ship.md.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Force"><code style="text-decoration:none">Force</code><a href="#Force" class="hash-link" aria-label="Direct link to Force" title="Direct link to Force" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/Events/PirateAttackEvent.luau#L131"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>PirateAttackEvent<!-- -->.</code><code class="green_DgR4">Force</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Force"><code style="text-decoration:none">Force</code><a href="#Force" class="hash-link" aria-label="Direct link to Force" title="Direct link to Force" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/Events/PirateAttackEvent.luau#L132"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>PirateAttackEvent<!-- -->.</code><code class="green_DgR4">Force</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Debug (<code>/pirate</code>): starts an attack now, outside the orchestrator. No-op while
   one is active. Ends like a normal run, or on a jump (no reward).
@@ -47,7 +50,7 @@ See docs/systems/pirate-ship.md."><link data-rh="true" rel="canonical" href="htt
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 131,
+                &quot;line&quot;: 132,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/Events/PirateAttackEvent.luau&quot;
             }
         }
@@ -55,12 +58,12 @@ See docs/systems/pirate-ship.md."><link data-rh="true" rel="canonical" href="htt
     &quot;properties&quot;: [],
     &quot;types&quot;: [],
     &quot;name&quot;: &quot;PirateAttackEvent&quot;,
-    &quot;desc&quot;: &quot;Encounter-channel event: the pirate ship boss (`PirateShipService`). While it\nruns: `workspace.PirateAttackActive` is true (Free Runner reads it), the junk\nlane on the ship&#x27;s side is off (it moves when the ship switches sides), and\nevery player hears the Combat music. The ship&#x27;s death turns the lane back on\nand drops tier 3+ junk on the side where it died; the sink finishes the\nevent. Every other end (jump, reset) just cleans up, no reward.\nSee docs/systems/pirate-ship.md.&quot;,
+    &quot;desc&quot;: &quot;Encounter-channel event: the pirate ship boss (`PirateShipService`). While it\nruns: `workspace.PirateAttackActive` is true (Free Runner reads it), the junk\nlane on the ship&#x27;s side is off (it moves when the ship switches sides), and\nevery player hears the PirateBoss music unless a Leviathan or jump takes priority.\nThe ship&#x27;s death turns the lane back on\nand drops tier 3+ junk on the side where it died; the sink finishes the\nevent. Every other end (jump, reset) just cleans up, no reward.\nSee docs/systems/pirate-ship.md.&quot;,
     &quot;realm&quot;: [
         &quot;Server&quot;
     ],
     &quot;source&quot;: {
-        &quot;line&quot;: 14,
+        &quot;line&quot;: 15,
         &quot;path&quot;: &quot;src/ServerStorage/SharedModules/Events/PirateAttackEvent.luau&quot;
     }
 }</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#Force" class="table-of-contents__link toc-highlight">.Force</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
