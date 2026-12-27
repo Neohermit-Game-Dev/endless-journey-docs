@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Jump Drive | Endless Journey</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems/jump-drive"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Jump Drive | Endless Journey"><meta data-rh="true" name="description" content="A server-authoritative, player-initiated biome transition: a charge gauge fed by"><meta data-rh="true" property="og:description" content="A server-authoritative, player-initiated biome transition: a charge gauge fed by"><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems/jump-drive"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems/jump-drive" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems/jump-drive" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Systems","item":"https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems"},{"@type":"ListItem","position":2,"name":"Jump Drive","item":"https://neohermit-game-dev.github.io/endless-journey-docs/docs/systems/jump-drive"}]}</script><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.b7f34e03.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.6961b13b.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.5366c4ed.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.80eaaf04.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -38,6 +38,8 @@ so a full drive costs 100 points. Range is checked against <code>ChutePromptPart
 The server refuses one player&#x27;s calls closer than <code>MIN_DEPOSIT_INTERVAL</code>
 (<code>TOO_FAST</code>). An <code>isDepositing</code> guard serializes deposits, so two players at
 the chute can never both spend for the same gap.</p>
+<p>An accepted deposit plays <code>JumpCharge</code> on the depositing client&#x27;s success toast. The toast uses the standard success cue if the dedicated ID is blank.</p>
+<p>The shared phase updates cue readiness, vote opening, and rejection. The portal power-up marks a passed vote and plays with the opening laser. The engulf accent and wormhole loop begin as transit starts.</p>
 <p>While a player holds the chute prompt, the server sets the bench&#x27;s
 <code>ChargingBy</code> attribute (<code>CHARGE_ATTR</code>) to their UserId (0 = nobody), through
 <code>PromptHoldTracker</code> (shared with the engine&#x27;s <code>RefuelingBy</code>). A hold counts only

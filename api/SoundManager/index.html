@@ -22,8 +22,8 @@ Built on the advanced audio API (`AudioPlayer` → `AudioFader` buses →
 automatically (`SoundConfig.Normalize`); config `Volume` values are a mix
 on top (default 1.0). Asset ids, pitch ranges, and playlist definitions
 live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SoundManager"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SoundManager" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/SoundManager" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.b7f34e03.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.6961b13b.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.5366c4ed.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.80eaaf04.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -42,7 +42,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   on top (default 1.0). Asset ids, pitch ranges, and playlist definitions
   live in <code>Configs/SoundConfig</code>.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Init"><code style="text-decoration:none">Init</code><a href="#Init" class="hash-link" aria-label="Direct link to Init" title="Direct link to Init" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L53"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">Init</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Init"><code style="text-decoration:none">Init</code><a href="#Init" class="hash-link" aria-label="Direct link to Init" title="Direct link to Init" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L54"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">Init</code><code>(</code><code>inLobby<!-- -->: </code><code class="blue_P4bS">boolean?</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Initialises all audio subsystems and must be called exactly once, from
   the client bootstrap (<code>SoundController.client.luau</code>).
@@ -55,18 +55,21 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   <li>Warms per-asset positional pools so the first <code>PlaySFXAt</code> is instant.</li>
   <li>Auto-starts any ambience beds listed in <code>SoundConfig.Ambience.Autostart</code>.</li>
 </ul>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlaySFX"><code style="text-decoration:none">PlaySFX</code><a href="#PlaySFX" class="hash-link" aria-label="Direct link to PlaySFX" title="Direct link to PlaySFX" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L108"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlaySFX</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlaySFX"><code style="text-decoration:none">PlaySFX</code><a href="#PlaySFX" class="hash-link" aria-label="Direct link to PlaySFX" title="Direct link to PlaySFX" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L114"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlaySFX</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Key in <code>SoundConfig.Sfx</code> (e.g. <code>"refuel_success"</code>).</p>
 </span></span></div><div><code>opts<!-- -->: </code><code class="blue_P4bS">PlayOptions?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Optional overrides for volume, pitch, debounce, and replication.</p>
 </span></span></div></div><code>) → </code><code>(</code><code>)</code></div><div>
-<p>Plays a non-positional (2D) one-shot sound effect by its config name.</p>
+<p>
+  Plays a one-shot sound effect by its config name. Pass <code>opts.FollowPart</code>
+  to attach its emitter to a part for the duration of the sound.
+</p>
 <p>
   The sound is looked up in <code>SoundConfig.Sfx</code>, played through the
   appropriate bus, then destroyed automatically when it ends.
   Subject to per-asset debounce if configured.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlaySFXAt"><code style="text-decoration:none">PlaySFXAt</code><a href="#PlaySFXAt" class="hash-link" aria-label="Direct link to PlaySFXAt" title="Direct link to PlaySFXAt" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L123"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlaySFXAt</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlaySFXAt"><code style="text-decoration:none">PlaySFXAt</code><a href="#PlaySFXAt" class="hash-link" aria-label="Direct link to PlaySFXAt" title="Direct link to PlaySFXAt" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L129"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlaySFXAt</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Key in <code>SoundConfig.Sfx</code>.</p>
 </span></span></div><div><code>position<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="https://developer.roblox.com/en-us/api-reference/datatype/Vector3" target="_blank" rel="noopener noreferrer">Vector3<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound" style="color:gray;vertical-align:middle;margin-left:2px"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>World-space origin of the sound.</p>
@@ -79,7 +82,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   <code>opts.Replicate</code> (or the config <code>Replicate</code> flag) is <code>true</code>, a packet
   is fired to replicate the sound on all other clients.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlayLooped"><code style="text-decoration:none">PlayLooped</code><a href="#PlayLooped" class="hash-link" aria-label="Direct link to PlayLooped" title="Direct link to PlayLooped" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L138"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlayLooped</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlayLooped"><code style="text-decoration:none">PlayLooped</code><a href="#PlayLooped" class="hash-link" aria-label="Direct link to PlayLooped" title="Direct link to PlayLooped" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L144"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlayLooped</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Key in <code>SoundConfig.Sfx</code>.</p>
 </span></span></div><div><code>opts<!-- -->: </code><code class="blue_P4bS">PlayOptions?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Optional overrides; <code>FadeIn</code> fades from 0 to target volume.</p>
@@ -92,7 +95,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   and <code>:Destroy()</code>. Returns <code>nil</code> if the name is unknown or has no asset
   id. Pass <code>opts.FadeIn</code> to ramp the volume up from zero on start.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlayMusic"><code style="text-decoration:none">PlayMusic</code><a href="#PlayMusic" class="hash-link" aria-label="Direct link to PlayMusic" title="Direct link to PlayMusic" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L156"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlayMusic</code><code>(</code><div class="inset_uKQm"><div><code>context<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="PlayMusic"><code style="text-decoration:none">PlayMusic</code><a href="#PlayMusic" class="hash-link" aria-label="Direct link to PlayMusic" title="Direct link to PlayMusic" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L162"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">PlayMusic</code><code>(</code><div class="inset_uKQm"><div><code>context<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Playlist name in <code>SoundConfig.Music.Playlists</code> (fades, mix).</p>
 </span></span></div><div><code>id<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Asset id to play; "" fades to silence.</p>
@@ -105,11 +108,11 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   moment, and crossfades out of the previous track. <code>MusicDirector</code> calls
   this from the <code>workspace.Bgm</code> attribute; other scripts should not.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="StopMusic"><code style="text-decoration:none">StopMusic</code><a href="#StopMusic" class="hash-link" aria-label="Direct link to StopMusic" title="Direct link to StopMusic" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L165"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">StopMusic</code><code>(</code><div class="inset_uKQm"><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="StopMusic"><code style="text-decoration:none">StopMusic</code><a href="#StopMusic" class="hash-link" aria-label="Direct link to StopMusic" title="Direct link to StopMusic" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L171"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">StopMusic</code><code>(</code><div class="inset_uKQm"><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Fade-out duration in seconds; stops immediately when omitted.</p>
 </span></span></div></div><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Stops the currently playing music track.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetAmbience"><code style="text-decoration:none">SetAmbience</code><a href="#SetAmbience" class="hash-link" aria-label="Direct link to SetAmbience" title="Direct link to SetAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L181"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">SetAmbience</code><code>(</code><div class="inset_uKQm"><div><code>names<!-- -->: </code><code class="purple_ieR2">{</code><code class="blue_P4bS">string</code><code class="purple_ieR2">}</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetAmbience"><code style="text-decoration:none">SetAmbience</code><a href="#SetAmbience" class="hash-link" aria-label="Direct link to SetAmbience" title="Direct link to SetAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L187"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">SetAmbience</code><code>(</code><div class="inset_uKQm"><div><code>names<!-- -->: </code><code class="purple_ieR2">{</code><code class="blue_P4bS">string</code><code class="purple_ieR2">}</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Array of ambience-bed config names to make active.</p>
 </span></span></div><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Crossfade duration in seconds; snaps instantly when omitted.</p>
@@ -119,7 +122,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   Beds currently playing that are absent from <code>names</code> are faded out;
   beds in <code>names</code> that are not yet playing are faded in.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddAmbience"><code style="text-decoration:none">AddAmbience</code><a href="#AddAmbience" class="hash-link" aria-label="Direct link to AddAmbience" title="Direct link to AddAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L192"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">AddAmbience</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddAmbience"><code style="text-decoration:none">AddAmbience</code><a href="#AddAmbience" class="hash-link" aria-label="Direct link to AddAmbience" title="Direct link to AddAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L198"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">AddAmbience</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Ambience-bed config name to add.</p>
 </span></span></div><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Fade-in duration in seconds; starts at full volume when omitted.</p>
@@ -128,17 +131,17 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   Fades in a single ambience bed without affecting others that are
   already playing.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="RemoveAmbience"><code style="text-decoration:none">RemoveAmbience</code><a href="#RemoveAmbience" class="hash-link" aria-label="Direct link to RemoveAmbience" title="Direct link to RemoveAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L202"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">RemoveAmbience</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="RemoveAmbience"><code style="text-decoration:none">RemoveAmbience</code><a href="#RemoveAmbience" class="hash-link" aria-label="Direct link to RemoveAmbience" title="Direct link to RemoveAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L208"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">RemoveAmbience</code><code>(</code><div class="inset_uKQm"><div><code>name<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Ambience-bed config name to remove.</p>
 </span></span></div><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Fade-out duration in seconds; stops immediately when omitted.</p>
 </span></span></div></div><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Fades out and stops a single ambience bed without affecting others.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="StopAmbience"><code style="text-decoration:none">StopAmbience</code><a href="#StopAmbience" class="hash-link" aria-label="Direct link to StopAmbience" title="Direct link to StopAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L211"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">StopAmbience</code><code>(</code><div class="inset_uKQm"><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="StopAmbience"><code style="text-decoration:none">StopAmbience</code><a href="#StopAmbience" class="hash-link" aria-label="Direct link to StopAmbience" title="Direct link to StopAmbience" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L217"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">StopAmbience</code><code>(</code><div class="inset_uKQm"><div><code>fade<!-- -->: </code><code class="blue_P4bS">number?</code><span class="inlineDescription_G7Er">-- <span>
 <p>Fade-out duration in seconds; stops all immediately when omitted.</p>
 </span></span></div></div><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Fades out and stops all currently playing ambience beds.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetVolume"><code style="text-decoration:none">SetVolume</code><a href="#SetVolume" class="hash-link" aria-label="Direct link to SetVolume" title="Direct link to SetVolume" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L228"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">SetVolume</code><code>(</code><div class="inset_uKQm"><div><code>group<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetVolume"><code style="text-decoration:none">SetVolume</code><a href="#SetVolume" class="hash-link" aria-label="Direct link to SetVolume" title="Direct link to SetVolume" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L234"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">SetVolume</code><code>(</code><div class="inset_uKQm"><div><code>group<!-- -->: </code><code class="blue_P4bS">string</code><code>,</code><span class="inlineDescription_G7Er">-- <span>
 <p>Bus name.</p>
 </span></span></div><div><code>volume<!-- -->: </code><code class="blue_P4bS">number</code><span class="inlineDescription_G7Er">-- <span>
 <p>Target volume, <code>0..9</code> (higher values cap at 9).</p>
@@ -151,7 +154,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
   Valid group names match the keys defined in <code>SoundConfig.GroupVolumes</code>:
   <code>"Master"</code>, <code>"SFX"</code>, <code>"BGM"</code>, <code>"Ambience"</code>, <code>"UI"</code>.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetVolume"><code style="text-decoration:none">GetVolume</code><a href="#GetVolume" class="hash-link" aria-label="Direct link to GetVolume" title="Direct link to GetVolume" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L240"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">GetVolume</code><code>(</code><div class="inset_uKQm"><div><code>group<!-- -->: </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetVolume"><code style="text-decoration:none">GetVolume</code><a href="#GetVolume" class="hash-link" aria-label="Direct link to GetVolume" title="Direct link to GetVolume" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/SoundManager/init.luau#L246"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>SoundManager<!-- -->.</code><code class="green_DgR4">GetVolume</code><code>(</code><div class="inset_uKQm"><div><code>group<!-- -->: </code><code class="blue_P4bS">string</code><span class="inlineDescription_G7Er">-- <span>
 <p>Bus name.</p>
 </span></span></div></div><code>) → </code><code class="blue_P4bS">number</code><span class="inlineDescription_G7Er">-- <span>
 <p>The player's volume value.</p>
@@ -162,17 +165,23 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
         {
             &quot;name&quot;: &quot;Init&quot;,
             &quot;desc&quot;: &quot;Initialises all audio subsystems and must be called exactly once, from\nthe client bootstrap (`SoundController.client.luau`).\n\nCalling `Init` more than once is a no-op.  On first call it:\n- Ensures the volume buses, listener, and positional SFX pool exist.\n- Starts measuring every known asset&#x27;s loudness in the background.\n- Connects the server-replication listener for positional sounds.\n- Warms per-asset positional pools so the first `PlaySFXAt` is instant.\n- Auto-starts any ambience beds listed in `SoundConfig.Ambience.Autostart`.&quot;,
-            &quot;params&quot;: [],
+            &quot;params&quot;: [
+                {
+                    &quot;name&quot;: &quot;inLobby&quot;,
+                    &quot;desc&quot;: &quot;&quot;,
+                    &quot;lua_type&quot;: &quot;boolean?&quot;
+                }
+            ],
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 53,
+                &quot;line&quot;: 54,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
         {
             &quot;name&quot;: &quot;PlaySFX&quot;,
-            &quot;desc&quot;: &quot;Plays a non-positional (2D) one-shot sound effect by its config name.\n\nThe sound is looked up in `SoundConfig.Sfx`, played through the\nappropriate bus, then destroyed automatically when it ends.\nSubject to per-asset debounce if configured.&quot;,
+            &quot;desc&quot;: &quot;Plays a one-shot sound effect by its config name. Pass `opts.FollowPart`\nto attach its emitter to a part for the duration of the sound.\n\nThe sound is looked up in `SoundConfig.Sfx`, played through the\nappropriate bus, then destroyed automatically when it ends.\nSubject to per-asset debounce if configured.&quot;,
             &quot;params&quot;: [
                 {
                     &quot;name&quot;: &quot;name&quot;,
@@ -188,7 +197,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 108,
+                &quot;line&quot;: 114,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -215,7 +224,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 123,
+                &quot;line&quot;: 129,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -242,7 +251,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 138,
+                &quot;line&quot;: 144,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -269,7 +278,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 156,
+                &quot;line&quot;: 162,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -286,7 +295,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 165,
+                &quot;line&quot;: 171,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -308,7 +317,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 181,
+                &quot;line&quot;: 187,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -330,7 +339,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 192,
+                &quot;line&quot;: 198,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -352,7 +361,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 202,
+                &quot;line&quot;: 208,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -369,7 +378,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 211,
+                &quot;line&quot;: 217,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -391,7 +400,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 228,
+                &quot;line&quot;: 234,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         },
@@ -413,7 +422,7 @@ live in `Configs/SoundConfig`."><link data-rh="true" rel="canonical" href="https
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 240,
+                &quot;line&quot;: 246,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/SoundManager/init.luau&quot;
             }
         }
