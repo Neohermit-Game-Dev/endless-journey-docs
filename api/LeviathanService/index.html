@@ -22,8 +22,8 @@ maths and deals the hits at the move&#x27;s event times.
 It cannot die: at 0 HP it screams and leaves, everyone gets the drive-off
 reward and the threat timer restarts. A jump makes it leave with no reward.
 Each visit in a run is stronger. See docs/systems/leviathan.md."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/LeviathanService"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/LeviathanService" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/LeviathanService" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.184496f4.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.ee8cfcab.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.4b95aea4.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.295ed11b.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -66,13 +66,13 @@ Each visit in a run is stronger. See docs/systems/leviathan.md."><link data-rh="
 </p>
 </div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Force"><code style="text-decoration:none">Force</code><a href="#Force" class="hash-link" aria-label="Direct link to Force" title="Direct link to Force" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/LeviathanService.luau#L489"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>LeviathanService<!-- -->.</code><code class="green_DgR4">Force</code><code>(</code><code>forceVisit<!-- -->: </code><code class="blue_P4bS">number?</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Dev: starts a visit now (<code>visit</code> 0 or nil = the next one).</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="DevDefeat"><code style="text-decoration:none">DevDefeat</code><a href="#DevDefeat" class="hash-link" aria-label="Direct link to DevDefeat" title="Direct link to DevDefeat" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/LeviathanService.luau#L498"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>LeviathanService<!-- -->.</code><code class="green_DgR4">DevDefeat</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="DevDefeat"><code style="text-decoration:none">DevDefeat</code><a href="#DevDefeat" class="hash-link" aria-label="Direct link to DevDefeat" title="Direct link to DevDefeat" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/LeviathanService.luau#L518"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>LeviathanService<!-- -->.</code><code class="green_DgR4">DevDefeat</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
   Dev (<code>/leviathandefeat</code>): sets its HP to 0, so the next Step runs the real
   drive-off (Defeat, RiftOut, payout). Only while it can be hurt (Prowl, Slam,
   Frenzy, Laser, Hold); returns false otherwise.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="selfCheck"><code style="text-decoration:none">selfCheck</code><a href="#selfCheck" class="hash-link" aria-label="Direct link to selfCheck" title="Direct link to selfCheck" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/LeviathanService.luau#L511"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>LeviathanService<!-- -->.</code><code class="green_DgR4">selfCheck</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="selfCheck"><code style="text-decoration:none">selfCheck</code><a href="#selfCheck" class="hash-link" aria-label="Direct link to selfCheck" title="Direct link to selfCheck" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/LeviathanService.luau#L531"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>LeviathanService<!-- -->.</code><code class="green_DgR4">selfCheck</code><code>(</code><code>) → </code><code class="blue_P4bS">string</code></div><div>
 <p>Edit-mode check with stubbed collaborators and a fake clock. Errors on failure.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -194,7 +194,7 @@ Each visit in a run is stronger. See docs/systems/leviathan.md."><link data-rh="
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 498,
+                &quot;line&quot;: 518,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/LeviathanService.luau&quot;
             }
         },
@@ -210,7 +210,7 @@ Each visit in a run is stronger. See docs/systems/leviathan.md."><link data-rh="
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 511,
+                &quot;line&quot;: 531,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/LeviathanService.luau&quot;
             }
         }
