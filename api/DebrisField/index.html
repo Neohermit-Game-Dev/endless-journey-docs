@@ -16,8 +16,8 @@ parts have `CanQuery = false`, so GrabHook and weapon rays pass through.
 Not pooled with `GenericPoolInstance`: that moves only a model&#x27;s root part,
 which tears these multi-part anchored models apart. A plain free list per
 model is used instead, and all live parts move in one `BulkMoveTo` per frame."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DebrisField"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DebrisField" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DebrisField" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.4d33898c.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.07852304.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.184496f4.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.ee8cfcab.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -33,18 +33,18 @@ model is used instead, and all live parts move in one `BulkMoveTo` per frame."><
   which tears these multi-part anchored models apart. A plain free list per
   model is used instead, and all live parts move in one <code>BulkMoveTo</code> per frame.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="TrySpawn"><code style="text-decoration:none">TrySpawn</code><a href="#TrySpawn" class="hash-link" aria-label="Direct link to TrySpawn" title="Direct link to TrySpawn" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L156"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">TrySpawn</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="TrySpawn"><code style="text-decoration:none">TrySpawn</code><a href="#TrySpawn" class="hash-link" aria-label="Direct link to TrySpawn" title="Direct link to TrySpawn" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L200"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">TrySpawn</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Called once per junk spawn: rolls the current biome's chance to spawn one
   debris at a random point in the <code>DebrisConfig.VOLUME_MODEL</code> ring. Skips when
   at the cap or when the ring has not streamed in.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Step"><code style="text-decoration:none">Step</code><a href="#Step" class="hash-link" aria-label="Direct link to Step" title="Direct link to Step" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L195"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">Step</code><code>(</code><div class="inset_uKQm"><div><code>moveAmount<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>dt<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Step"><code style="text-decoration:none">Step</code><a href="#Step" class="hash-link" aria-label="Direct link to Step" title="Direct link to Step" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L242"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">Step</code><code>(</code><div class="inset_uKQm"><div><code>moveAmount<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>dt<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Moves every live debris by <code>moveAmount</code> studs along the junk direction and
   spins it; debris past <code>JunkConfig.DESPAWN_DISTANCE</code> returns to its free list.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetCounts"><code style="text-decoration:none">GetCounts</code><a href="#GetCounts" class="hash-link" aria-label="Direct link to GetCounts" title="Direct link to GetCounts" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L218"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">GetCounts</code><code>(</code><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">number</code></div></div><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetCounts"><code style="text-decoration:none">GetCounts</code><a href="#GetCounts" class="hash-link" aria-label="Direct link to GetCounts" title="Direct link to GetCounts" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/StarterPlayer/StarterPlayerScripts/DebrisField.luau#L272"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DebrisField<!-- -->.</code><code class="green_DgR4">GetCounts</code><code>(</code><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">number</code></div></div><code>)</code></div><div>
 <p>Live debris count and total records (live + idle), for checks.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -55,7 +55,7 @@ model is used instead, and all live parts move in one `BulkMoveTo` per frame."><
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 156,
+                &quot;line&quot;: 200,
                 &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/DebrisField.luau&quot;
             }
         },
@@ -77,7 +77,7 @@ model is used instead, and all live parts move in one `BulkMoveTo` per frame."><
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 195,
+                &quot;line&quot;: 242,
                 &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/DebrisField.luau&quot;
             }
         },
@@ -97,7 +97,7 @@ model is used instead, and all live parts move in one `BulkMoveTo` per frame."><
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 218,
+                &quot;line&quot;: 272,
                 &quot;path&quot;: &quot;src/StarterPlayer/StarterPlayerScripts/DebrisField.luau&quot;
             }
         }
