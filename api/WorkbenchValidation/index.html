@@ -12,8 +12,8 @@ Roblox service calls. The single rules source: the client uses it to grey
 unaffordable/locked recipes; the server uses it to authorise crafts. It does
 NOT check proximity, output feasibility, or that the player physically holds
 Tools — those are server-only concerns layered on top in WorkbenchService."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WorkbenchValidation"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WorkbenchValidation" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/WorkbenchValidation" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.0bcb52b5.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.b287f5bb.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.4d33898c.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.07852304.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -27,26 +27,26 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
   NOT check proximity, output feasibility, or that the player physically holds
   Tools — those are server-only concerns layered on top in WorkbenchService.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="getRecipe"><code style="text-decoration:none">getRecipe</code><a href="#getRecipe" class="hash-link" aria-label="Direct link to getRecipe" title="Direct link to getRecipe" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L21"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">getRecipe</code><code>(</code><code>recipeId<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="blue_P4bS">WorkbenchConfig.Recipe?</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="getRecipe"><code style="text-decoration:none">getRecipe</code><a href="#getRecipe" class="hash-link" aria-label="Direct link to getRecipe" title="Direct link to getRecipe" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L22"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">getRecipe</code><code>(</code><code>recipeId<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code class="blue_P4bS">WorkbenchConfig.Recipe?</code></div><div>
 <p>Returns the recipe for <code>recipeId</code>, or nil.</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="costOf"><code style="text-decoration:none">costOf</code><a href="#costOf" class="hash-link" aria-label="Direct link to costOf" title="Direct link to costOf" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L32"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">costOf</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="costOf"><code style="text-decoration:none">costOf</code><a href="#costOf" class="hash-link" aria-label="Direct link to costOf" title="Direct link to costOf" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L33"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">costOf</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code></div><div>
 <p>
   Normalised cost map for a recipe, omitting nil/zero entries, after an optional
   <code>reduction</code> (Thrifty Builder; the caller reads it, keeping this module pure).
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="canAfford"><code style="text-decoration:none">canAfford</code><a href="#canAfford" class="hash-link" aria-label="Direct link to canAfford" title="Direct link to canAfford" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L45"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">canAfford</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>heldCounts<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="canAfford"><code style="text-decoration:none">canAfford</code><a href="#canAfford" class="hash-link" aria-label="Direct link to canAfford" title="Direct link to canAfford" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L46"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">canAfford</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>heldCounts<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>True if <code>heldCounts[mat] >= cost[mat]</code> for every cost material (after <code>reduction</code>).</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="isUnlocked"><code style="text-decoration:none">isUnlocked</code><a href="#isUnlocked" class="hash-link" aria-label="Direct link to isUnlocked" title="Direct link to isUnlocked" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L62"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">isUnlocked</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="isUnlocked"><code style="text-decoration:none">isUnlocked</code><a href="#isUnlocked" class="hash-link" aria-label="Direct link to isUnlocked" title="Direct link to isUnlocked" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L63"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">isUnlocked</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
-  True if the recipe is ungated or its required node is unlocked.
+  Personal ammo needs at least one researched gun that uses it.
   <code>isNodeUnlocked(nodeId) -> boolean</code> is supplied by the caller.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="isHidden"><code style="text-decoration:none">isHidden</code><a href="#isHidden" class="hash-link" aria-label="Direct link to isHidden" title="Direct link to isHidden" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L77"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">isHidden</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="isHidden"><code style="text-decoration:none">isHidden</code><a href="#isHidden" class="hash-link" aria-label="Direct link to isHidden" title="Direct link to isHidden" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L90"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">isHidden</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
   True when the recipe must be left out of the grid entirely: it opts in with
   <code>HideWhenLocked</code> and its research node is not done yet.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="validateCraft"><code style="text-decoration:none">validateCraft</code><a href="#validateCraft" class="hash-link" aria-label="Direct link to validateCraft" title="Direct link to validateCraft" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L88"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">validateCraft</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe?</code><code>,</code></div><div><code>heldCounts<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">boolean</code><code>,</code></div><div><code class="blue_P4bS">number</code></div></div><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="validateCraft"><code style="text-decoration:none">validateCraft</code><a href="#validateCraft" class="hash-link" aria-label="Direct link to validateCraft" title="Direct link to validateCraft" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau#L101"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>WorkbenchValidation<!-- -->.</code><code class="green_DgR4">validateCraft</code><code>(</code><div class="inset_uKQm"><div><code>recipe<!-- -->: </code><code class="blue_P4bS">WorkbenchConfig.Recipe?</code><code>,</code></div><div><code>heldCounts<!-- -->: </code><code class="purple_ieR2">{</code><span><code>[</code><code class="blue_P4bS">string</code><code>]</code></span><code>: </code><code class="blue_P4bS">number</code><code class="purple_ieR2">}</code><code>,</code></div><div><code>isNodeUnlocked<!-- -->: </code><code class="purple_ieR2">(</code><code>nodeId<!-- -->: </code><code class="blue_P4bS">string</code><code class="purple_ieR2">)</code><code class="purple_ieR2"> → </code><code class="blue_P4bS">boolean</code><code>,</code></div><div><code>reduction<!-- -->: </code><code class="blue_P4bS">number?</code></div></div><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">boolean</code><code>,</code></div><div><code class="blue_P4bS">number</code></div></div><code>)</code></div><div>
 <p>
   Full validation: recipe membership, gate, affordability.
   Returns (ok, code).
@@ -71,7 +71,7 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 21,
+                &quot;line&quot;: 22,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         },
@@ -98,7 +98,7 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 32,
+                &quot;line&quot;: 33,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         },
@@ -130,13 +130,13 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 45,
+                &quot;line&quot;: 46,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         },
         {
             &quot;name&quot;: &quot;isUnlocked&quot;,
-            &quot;desc&quot;: &quot;True if the recipe is ungated or its required node is unlocked.\n`isNodeUnlocked(nodeId) -&gt; boolean` is supplied by the caller.&quot;,
+            &quot;desc&quot;: &quot;Personal ammo needs at least one researched gun that uses it.\n`isNodeUnlocked(nodeId) -&gt; boolean` is supplied by the caller.&quot;,
             &quot;params&quot;: [
                 {
                     &quot;name&quot;: &quot;recipe&quot;,
@@ -157,7 +157,7 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 62,
+                &quot;line&quot;: 63,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         },
@@ -184,7 +184,7 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 77,
+                &quot;line&quot;: 90,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         },
@@ -225,7 +225,7 @@ Tools — those are server-only concerns layered on top in WorkbenchService."><l
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 88,
+                &quot;line&quot;: 101,
                 &quot;path&quot;: &quot;src/ReplicatedStorage/SharedModules/WorkbenchValidation.luau&quot;
             }
         }
