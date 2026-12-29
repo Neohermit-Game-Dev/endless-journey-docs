@@ -8,8 +8,8 @@ eject anyone who fails. SessionCoordinator owns the roster and the wiring;
 this module just answers questions and teleports. See docs/systems/session-rejoin.md."><meta data-rh="true" property="og:description" content="Pure authorization decisions for the party lock + the lobby-bounce used to
 eject anyone who fails. SessionCoordinator owns the roster and the wiring;
 this module just answers questions and teleports. See docs/systems/session-rejoin.md."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/JoinGuard"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/JoinGuard" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/JoinGuard" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.9b015969.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.7d6604ce.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.76c6c94b.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.bba74a1c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -21,22 +21,16 @@ this module just answers questions and teleports. See docs/systems/session-rejoi
   eject anyone who fails. SessionCoordinator owns the roster and the wiring;
   this module just answers questions and teleports. See docs/systems/session-rejoin.md.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsReservedServer"><code style="text-decoration:none">IsReservedServer</code><a href="#IsReservedServer" class="hash-link" aria-label="Direct link to IsReservedServer" title="Direct link to IsReservedServer" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/JoinGuard.luau#L25"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>JoinGuard<!-- -->.</code><code class="green_DgR4">IsReservedServer</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsReservedServer"><code style="text-decoration:none">IsReservedServer</code><a href="#IsReservedServer" class="hash-link" aria-label="Direct link to IsReservedServer" title="Direct link to IsReservedServer" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/JoinGuard.luau#L27"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>JoinGuard<!-- -->.</code><code class="green_DgR4">IsReservedServer</code><code>(</code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
   True only in a Roblox reserved server (non-empty PrivateServerId, owner 0).
   A directly-launched public server has PrivateServerId == ""; a VIP server has
   a non-zero owner. Both are rejected.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsAuthorized"><code style="text-decoration:none">IsAuthorized</code><a href="#IsAuthorized" class="hash-link" aria-label="Direct link to IsAuthorized" title="Direct link to IsAuthorized" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/JoinGuard.luau#L34"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>JoinGuard<!-- -->.</code><code class="green_DgR4">IsAuthorized</code><code>(</code><div class="inset_uKQm"><div><code>roster<!-- -->: </code><code class="blue_P4bS">SessionStore.Roster?</code><code>,</code></div><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="IsAuthorized"><code style="text-decoration:none">IsAuthorized</code><a href="#IsAuthorized" class="hash-link" aria-label="Direct link to IsAuthorized" title="Direct link to IsAuthorized" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/JoinGuard.luau#L36"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>JoinGuard<!-- -->.</code><code class="green_DgR4">IsAuthorized</code><code>(</code><div class="inset_uKQm"><div><code>roster<!-- -->: </code><code class="blue_P4bS">SessionStore.Roster?</code><code>,</code></div><div><code>userId<!-- -->: </code><code class="blue_P4bS">number</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
   True if userId is on the roster's authorized list. A nil roster authorizes
   no one.
-</p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="BounceToLobby"><code style="text-decoration:none">BounceToLobby</code><a href="#BounceToLobby" class="hash-link" aria-label="Direct link to BounceToLobby" title="Direct link to BounceToLobby" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/JoinGuard.luau#L47"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>JoinGuard<!-- -->.</code><code class="green_DgR4">BounceToLobby</code><code>(</code><code>player<!-- -->: </code><code class="blue_P4bS"><a style="text-decoration:underline;color:inherit" href="https://developer.roblox.com/en-us/api-reference/class/Player" target="_blank" rel="noopener noreferrer">Player<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0px" y="0px" viewBox="0 0 100 100" width="15" height="15" class="icon outbound" style="color:gray;vertical-align:middle;margin-left:2px"><path fill="currentColor" d="M18.8,85.1h56l0,0c2.2,0,4-1.8,4-4v-32h-8v28h-48v-48h28v-8h-32l0,0c-2.2,0-4,1.8-4,4v56C14.8,83.3,16.6,85.1,18.8,85.1z"></path> <polygon fill="currentColor" points="45.7,48.7 51.3,54.3 77.2,28.5 77.2,37.2 85.2,37.2 85.2,14.9 62.8,14.9 62.8,22.9 71.5,22.9"></polygon></svg></a></code><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
-<p>
-  Teleport an unauthorized player back to the lobby, retrying on init failure.
-  Returns true if the request was accepted. No-op (false) if LOBBY_PLACE_ID is
-  unset.
 </p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -52,7 +46,7 @@ this module just answers questions and teleports. See docs/systems/session-rejoi
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 25,
+                &quot;line&quot;: 27,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/JoinGuard.luau&quot;
             }
         },
@@ -79,29 +73,7 @@ this module just answers questions and teleports. See docs/systems/session-rejoi
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 34,
-                &quot;path&quot;: &quot;src/ServerStorage/SharedModules/JoinGuard.luau&quot;
-            }
-        },
-        {
-            &quot;name&quot;: &quot;BounceToLobby&quot;,
-            &quot;desc&quot;: &quot;Teleport an unauthorized player back to the lobby, retrying on init failure.\nReturns true if the request was accepted. No-op (false) if LOBBY_PLACE_ID is\nunset.&quot;,
-            &quot;params&quot;: [
-                {
-                    &quot;name&quot;: &quot;player&quot;,
-                    &quot;desc&quot;: &quot;&quot;,
-                    &quot;lua_type&quot;: &quot;Player&quot;
-                }
-            ],
-            &quot;returns&quot;: [
-                {
-                    &quot;desc&quot;: &quot;&quot;,
-                    &quot;lua_type&quot;: &quot;boolean\n&quot;
-                }
-            ],
-            &quot;function_type&quot;: &quot;static&quot;,
-            &quot;source&quot;: {
-                &quot;line&quot;: 47,
+                &quot;line&quot;: 36,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/JoinGuard.luau&quot;
             }
         }
@@ -117,6 +89,6 @@ this module just answers questions and teleports. See docs/systems/session-rejoi
         &quot;line&quot;: 10,
         &quot;path&quot;: &quot;src/ServerStorage/SharedModules/JoinGuard.luau&quot;
     }
-}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#BounceToLobby" class="table-of-contents__link toc-highlight">.BounceToLobby</a></li><li><a href="#IsAuthorized" class="table-of-contents__link toc-highlight">.IsAuthorized</a></li><li><a href="#IsReservedServer" class="table-of-contents__link toc-highlight">.IsReservedServer</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
+}</pre></details></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#functions" class="table-of-contents__link toc-highlight">Functions</a><ul><li><a href="#IsAuthorized" class="table-of-contents__link toc-highlight">.IsAuthorized</a></li><li><a href="#IsReservedServer" class="table-of-contents__link toc-highlight">.IsReservedServer</a></li></ul></li></ul></div></div></div></div></main></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Built with Moonwave.</div></div></div></footer></div>
 </body>
 </html>

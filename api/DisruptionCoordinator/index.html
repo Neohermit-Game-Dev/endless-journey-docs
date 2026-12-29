@@ -16,8 +16,8 @@ BeginMaintenance (manual, fanned to all servers via MessagingService).
 
 Session-state is NOT recovered (transient run state resets by design). See
 docs/systems/disruption.md."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DisruptionCoordinator"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DisruptionCoordinator" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/DisruptionCoordinator" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.9b015969.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.7d6604ce.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.76c6c94b.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.bba74a1c.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -34,12 +34,12 @@ docs/systems/disruption.md."><link data-rh="true" rel="canonical" href="https://
   Session-state is NOT recovered (transient run state resets by design). See
   docs/systems/disruption.md.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="BeginMaintenance"><code style="text-decoration:none">BeginMaintenance</code><a href="#BeginMaintenance" class="hash-link" aria-label="Direct link to BeginMaintenance" title="Direct link to BeginMaintenance" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/DisruptionCoordinator.luau#L111"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DisruptionCoordinator<!-- -->.</code><code class="green_DgR4">BeginMaintenance</code><code>(</code><code>reason<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="BeginMaintenance"><code style="text-decoration:none">BeginMaintenance</code><a href="#BeginMaintenance" class="hash-link" aria-label="Direct link to BeginMaintenance" title="Direct link to BeginMaintenance" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/DisruptionCoordinator.luau#L93"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DisruptionCoordinator<!-- -->.</code><code class="green_DgR4">BeginMaintenance</code><code>(</code><code>reason<!-- -->: </code><code class="blue_P4bS">string</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Manual trigger. Publishes to every server via MessagingService so the whole
   universe drains; falls back to draining just this server if publish fails.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Initialize"><code style="text-decoration:none">Initialize</code><a href="#Initialize" class="hash-link" aria-label="Direct link to Initialize" title="Direct link to Initialize" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/DisruptionCoordinator.luau#L126"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DisruptionCoordinator<!-- -->.</code><code class="green_DgR4">Initialize</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Initialize"><code style="text-decoration:none">Initialize</code><a href="#Initialize" class="hash-link" aria-label="Direct link to Initialize" title="Direct link to Initialize" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/DisruptionCoordinator.luau#L108"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>DisruptionCoordinator<!-- -->.</code><code class="green_DgR4">Initialize</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>Wire triggers. Call once from the loader.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -56,7 +56,7 @@ docs/systems/disruption.md."><link data-rh="true" rel="canonical" href="https://
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 111,
+                &quot;line&quot;: 93,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/DisruptionCoordinator.luau&quot;
             }
         },
@@ -67,7 +67,7 @@ docs/systems/disruption.md."><link data-rh="true" rel="canonical" href="https://
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 126,
+                &quot;line&quot;: 108,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/DisruptionCoordinator.luau&quot;
             }
         }
