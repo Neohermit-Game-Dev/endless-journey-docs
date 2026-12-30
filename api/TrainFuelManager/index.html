@@ -50,8 +50,8 @@ Max fuel is `TrainConfig.MAX_FUEL` plus the Spare Tank `MaxFuelBonus`.
 
 State transitions also fire `Signals.SetTrainState` so `JunkService` keeps
 junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/TrainFuelManager"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/TrainFuelManager" hreflang="en"><link data-rh="true" rel="alternate" href="https://neohermit-game-dev.github.io/endless-journey-docs/api/TrainFuelManager" hreflang="x-default"><link rel="stylesheet" href="/endless-journey-docs/assets/css/styles.f19ac96f.css">
-<script src="/endless-journey-docs/assets/js/runtime~main.fe34e374.js" defer="defer"></script>
-<script src="/endless-journey-docs/assets/js/main.60286ec0.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/runtime~main.c0550118.js" defer="defer"></script>
+<script src="/endless-journey-docs/assets/js/main.4ef36bcb.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -92,7 +92,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
   State transitions also fire <code>Signals.SetTrainState</code> so <code>JunkService</code> keeps
   junk speed and spawn rate in sync.
 </p>
-</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Initialize"><code style="text-decoration:none">Initialize</code><a href="#Initialize" class="hash-link" aria-label="Direct link to Initialize" title="Direct link to Initialize" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L410"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">Initialize</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div></header><h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="functions">Functions<a href="#functions" class="hash-link" aria-label="Direct link to Functions" title="Direct link to Functions" translate="no">​</a></h2><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="Initialize"><code style="text-decoration:none">Initialize</code><a href="#Initialize" class="hash-link" aria-label="Direct link to Initialize" title="Direct link to Initialize" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L412"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">Initialize</code><code>(</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Initialises (or resets) all internal fuel state and wires up the server-side
   packet handlers for refuelling and brake toggling.
@@ -123,7 +123,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
     deterministic transition.
   </li>
 </ul>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetJumpFreeze"><code style="text-decoration:none">SetJumpFreeze</code><a href="#SetJumpFreeze" class="hash-link" aria-label="Direct link to SetJumpFreeze" title="Direct link to SetJumpFreeze" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L476"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">SetJumpFreeze</code><code>(</code><code>frozen<!-- -->: </code><code class="blue_P4bS">boolean</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="SetJumpFreeze"><code style="text-decoration:none">SetJumpFreeze</code><a href="#SetJumpFreeze" class="hash-link" aria-label="Direct link to SetJumpFreeze" title="Direct link to SetJumpFreeze" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L478"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">SetJumpFreeze</code><code>(</code><code>frozen<!-- -->: </code><code class="blue_P4bS">boolean</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Suspends fuel drain and fuel damage for the duration of a jump. Both edges
   call <code>commitEvent()</code> so the algebraic model re-snapshots under the old rate
@@ -144,7 +144,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
   always safe: <code>commitEvent()</code> just recomputes the rate, which <code>rateForState()</code>
   still pins to 0 via <code>isStalled</code>.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ApplyFuelDamage"><code style="text-decoration:none">ApplyFuelDamage</code><a href="#ApplyFuelDamage" class="hash-link" aria-label="Direct link to ApplyFuelDamage" title="Direct link to ApplyFuelDamage" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L496"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">ApplyFuelDamage</code><code>(</code><div class="inset_uKQm"><div><code>amount<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>_source<!-- -->: </code><code class="blue_P4bS">any?</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="ApplyFuelDamage"><code style="text-decoration:none">ApplyFuelDamage</code><a href="#ApplyFuelDamage" class="hash-link" aria-label="Direct link to ApplyFuelDamage" title="Direct link to ApplyFuelDamage" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L498"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">ApplyFuelDamage</code><code>(</code><div class="inset_uKQm"><div><code>amount<!-- -->: </code><code class="blue_P4bS">number</code><code>,</code></div><div><code>_source<!-- -->: </code><code class="blue_P4bS">any?</code></div></div><code>) → </code><code class="blue_P4bS">boolean</code></div><div>
 <p>
   Combat fuel-damage sink, called by <code>TrainShieldManager</code> once the shield is
   down. <code>amount</code> is fuel units already converted by <code>TrainConfig.FUEL_DAMAGE_FACTOR</code>.
@@ -153,13 +153,13 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
   that takes fuel to 0 stalls the train at once (no Emergency Generator coast); it does
   not end the round.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddFuel"><code style="text-decoration:none">AddFuel</code><a href="#AddFuel" class="hash-link" aria-label="Direct link to AddFuel" title="Direct link to AddFuel" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L524"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">AddFuel</code><code>(</code><code>amount<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code>(</code><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="AddFuel"><code style="text-decoration:none">AddFuel</code><a href="#AddFuel" class="hash-link" aria-label="Direct link to AddFuel" title="Direct link to AddFuel" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L526"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">AddFuel</code><code>(</code><code>amount<!-- -->: </code><code class="blue_P4bS">number</code><code>) → </code><code>(</code><code>)</code></div><div>
 <p>
   Free fuel from a perk (Fuel Line), capped at max fuel. Like a refuel, any
   gain clears a stall or a coast. No-op after game over, for a bad amount, or
   on a full tank.
 </p>
-</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetFuelState"><code style="text-decoration:none">GetFuelState</code><a href="#GetFuelState" class="hash-link" aria-label="Direct link to GetFuelState" title="Direct link to GetFuelState" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L543"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">GetFuelState</code><code>(</code><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">boolean</code></div></div><code>)</code></div><div>
+</div><div class="divider_rE5g"></div><h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="GetFuelState"><code style="text-decoration:none">GetFuelState</code><a href="#GetFuelState" class="hash-link" aria-label="Direct link to GetFuelState" title="Direct link to GetFuelState" translate="no">​</a></h3><div class="repositoryDetailsContainer_BPdw"><a class="sourceButton_sEho" href="https://github.com/Neohermit-Game-Dev/Endless-Journey/blob/main/src/ServerStorage/SharedModules/TrainFuelManager.luau#L545"><div class="sourceButtonText_Vh0m">&lt;/&gt;</div></a></div><div class="memberString_GwaU"><code>TrainFuelManager<!-- -->.</code><code class="green_DgR4">GetFuelState</code><code>(</code><code>) → </code><code>(</code><div class="inset_uKQm"><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">number</code><code>,</code></div><div><code class="blue_P4bS">boolean</code></div></div><code>)</code></div><div>
 <p>Current fuel, the fuel cap, and whether the train is stalled. Read by MusicService.</p>
 </div></div></article></div><details><summary>Show raw api</summary><pre style="max-width:100%;white-space:pre-wrap">{
     &quot;functions&quot;: [
@@ -170,7 +170,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 410,
+                &quot;line&quot;: 412,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/TrainFuelManager.luau&quot;
             }
         },
@@ -187,7 +187,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 476,
+                &quot;line&quot;: 478,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/TrainFuelManager.luau&quot;
             }
         },
@@ -214,7 +214,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 496,
+                &quot;line&quot;: 498,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/TrainFuelManager.luau&quot;
             }
         },
@@ -231,7 +231,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
             &quot;returns&quot;: [],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 524,
+                &quot;line&quot;: 526,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/TrainFuelManager.luau&quot;
             }
         },
@@ -255,7 +255,7 @@ junk speed and spawn rate in sync."><link data-rh="true" rel="canonical" href="h
             ],
             &quot;function_type&quot;: &quot;static&quot;,
             &quot;source&quot;: {
-                &quot;line&quot;: 543,
+                &quot;line&quot;: 545,
                 &quot;path&quot;: &quot;src/ServerStorage/SharedModules/TrainFuelManager.luau&quot;
             }
         }
